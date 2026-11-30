@@ -5,6 +5,7 @@
 /.pnp
 .pnp.js
 /.venv
+.env
 
 # testing
 /coverage
@@ -27,6 +28,7 @@ dist
 .cache
 .parcel-cache
 __pycache__
+.vscode
 
 # data
 public/course-plus-data
