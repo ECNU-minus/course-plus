@@ -7,6 +7,9 @@
  * Changes:
  * - fix: remove outdated fixtures
  *
+ * Changes on 2026-12-01:
+ * - feat: add WakeUp CSV export
+ *
  * Copyright 2025 ECNU-minus
  * ----------------------------------------------------------------
  */
@@ -17,11 +20,12 @@ import axios from 'axios'
 import concat from 'lodash/concat'
 import find from 'lodash/find'
 import moment from 'moment'
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import Form from 'react-bootstrap/Form'
 
 import { generateICS } from './calendar'
 import { dayName } from './Utils'
+import { generateWakeUpCSV, WAKEUP_CSV_HEADER } from './wakeup'
 
 function downloadFile(filename, data, mediaType) {
   const link = document.createElement('a')
@@ -80,6 +84,9 @@ function downloadFile(filename, data, mediaType) {
 export default function ({ semester, selectedLessonObj }) {
   const [firstDayDate, setFirstDayDate] = useState('')
   const [fixtures, setFixtures] = useState(new Set([]))
+  const wakeUpCSV = useMemo(() => generateWakeUpCSV(selectedLessonObj), [
+    selectedLessonObj,
+  ])
 
   useEffect(() => {
     let mounted = true
@@ -137,6 +144,14 @@ export default function ({ semester, selectedLessonObj }) {
     }
   }
 
+  const downloadAsWakeUpCSV = () => {
+    downloadFile(
+      `classtable-${semester}-wakeup.csv`,
+      wakeUpCSV,
+      'text/csv;charset=utf-8'
+    )
+  }
+
   const handleCheckChange = (e) => {
     const checked = e.target.checked
     const value = e.target.value
@@ -190,10 +205,18 @@ export default function ({ semester, selectedLessonObj }) {
       <div className='col-12 mb-1'>
         <button
           type='button'
-          className='btn btn-sm btn-outline-primary'
+          className='btn btn-sm btn-outline-primary mr-2 mb-1'
           onClick={downloadAsICS}
         >
-          导出课表
+          导出 ICS 课表
+        </button>
+        <button
+          type='button'
+          className='btn btn-sm btn-outline-primary mb-1'
+          onClick={downloadAsWakeUpCSV}
+          disabled={wakeUpCSV === WAKEUP_CSV_HEADER}
+        >
+          导出为 WakeUp CSV
         </button>
       </div>
     </Form.Row>
