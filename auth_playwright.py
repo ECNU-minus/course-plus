@@ -43,8 +43,7 @@ def fetch_session(debug: bool = False) -> tuple[str, str]:
             if not re.search(r"lesson-search/index/\d{6}", page.url):
                 page.goto(BYYT_ENTRY_URL, wait_until="commit", timeout=60000)
 
-            page.wait_for_url(re.compile(r"lesson-search/index/\d{6}"), timeout=60000)
-
+            page.wait_for_url(re.compile(r"lesson-search/index/\d{6}"),wait_until="commit",timeout=60000,)
             # 提取 index/ 后的 6 位 STU_ID
             stu_id_match = re.search(r"index/(\d{6})", page.url)
             if not stu_id_match:
