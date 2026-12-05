@@ -25,8 +25,7 @@ export default ({
   state,
   setState,
   starLesson,
-  removeStarLesson,
-  batchRemoveStarLessons,
+  removeStarLessons,
   colorMapping,
 }) => {
   const { semester } = useParams()
@@ -91,7 +90,7 @@ export default ({
                   <span className='ml-2 d-inline-block'>{lesson.jszc}</span>
                   <a
                     className='ml-2 small'
-                    onClick={() => removeStarLesson(lesson.jxbmc)}
+                    onClick={() => removeStarLessons([lesson.jxbmc])}
                   >
                     移除
                   </a>
@@ -130,8 +129,7 @@ export default ({
           className='btn btn-sm btn-outline-danger ml-2'
           onClick={() => {
             if (window.confirm('确定要移除所有星标课程吗？')) {
-              batchRemoveStarLessons(starLessonObj.map((l) => l.jxbmc))
-              setState(new Set())
+              removeStarLessons(starLessonObj.map((l) => l.jxbmc))
             }
           }}
         >

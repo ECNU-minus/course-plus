@@ -24,7 +24,13 @@ import chroma from 'chroma-js'
 import { groupBy } from 'lodash'
 import forEach from 'lodash/forEach'
 import sortedBy from 'lodash/sortBy'
-import React, { useCallback, useMemo, useReducer, useState } from 'react'
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useState,
+} from 'react'
 import GitHubButton from 'react-github-btn'
 import {
   HashRouter as Router,
@@ -70,8 +76,7 @@ function AppLayout({
   setFilterFormState,
   starLesson,
   setStarLesson,
-  removeStarLesson,
-  batchRemoveStarLessons,
+  removeStarLessons,
   selectedLesson,
   setSelectedLesson,
   sjtuLesson,
@@ -118,8 +123,7 @@ function AppLayout({
                 <Route path='/:semester/plan'>
                   <PlanForm
                     starLesson={starLesson}
-                    removeStarLesson={removeStarLesson}
-                    batchRemoveStarLessons={batchRemoveStarLessons}
+                    removeStarLessons={removeStarLessons}
                     state={selectedLesson}
                     setState={setSelectedLesson}
                     colorMapping={starColorMapping}
@@ -263,7 +267,7 @@ function App() {
     'starLesson',
     new Set([])
   )
-  const [selectedLesson, setSelectedLesson] = useLocalStorageSet(
+  const [storedSelectedLesson, setSelectedLesson] = useLocalStorageSet(
     'selectedLesson',
     new Set([])
   )
@@ -275,30 +279,27 @@ function App() {
 
   const [loginDialog, setLoginDialog] = useState(false)
 
-  const removeStarLesson = useCallback(
-    (value) => {
-      const set = new Set(starLesson)
-      set.delete(value)
-      setStarLesson(set)
-      const set2 = new Set(selectedLesson)
-      set2.delete(value)
-      setSelectedLesson(set2)
-    },
-    [starLesson, selectedLesson, setStarLesson, setSelectedLesson]
+  const selectedLesson = useMemo(
+    () =>
+      new Set(
+        [...storedSelectedLesson].filter((lesson) => starLesson.has(lesson))
+      ),
+    [starLesson, storedSelectedLesson]
   )
 
-  const batchRemoveStarLessons = useCallback(
+  useEffect(() => {
+    if (selectedLesson.size !== storedSelectedLesson.size) {
+      setSelectedLesson(selectedLesson)
+    }
+  }, [selectedLesson, setSelectedLesson, storedSelectedLesson])
+
+  const removeStarLessons = useCallback(
     (values) => {
       const set = new Set(starLesson)
-      const set2 = new Set(selectedLesson)
-      values.forEach((v) => {
-        set.delete(v)
-        set2.delete(v)
-      })
+      values.forEach((value) => set.delete(value))
       setStarLesson(set)
-      setSelectedLesson(set2)
     },
-    [starLesson, selectedLesson, setStarLesson, setSelectedLesson]
+    [starLesson, setStarLesson]
   )
 
   const syncFromISJTU = useCallback(
@@ -346,8 +347,7 @@ function App() {
           setFilterFormState={setFilterFormState}
           starLesson={starLesson}
           setStarLesson={setStarLesson}
-          removeStarLesson={removeStarLesson}
-          batchRemoveStarLessons={batchRemoveStarLessons}
+          removeStarLessons={removeStarLessons}
           selectedLesson={selectedLesson}
           setSelectedLesson={setSelectedLesson}
           sjtuLesson={sjtuLesson}
