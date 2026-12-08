@@ -11,6 +11,10 @@
  * Changes:
  * - feat: 全局搜索页面、课程详情页、学期徽章、课程年份分组及课程课时卡片的样式
  *
+ * Modified by cyj-hashtag on 2026-12-08
+ * Changes:
+ * - feat: 搜索结果与课表联动（课表视图）的样式
+ *
  * Copyright 2025 ECNU-minus
  * ----------------------------------------------------------------
  */
@@ -214,6 +218,45 @@
   .classtable-col {
     padding: 0.15rem !important;
   }
+}
+
+// Search results shown on the class table (browse page, 课表 view)
+.search-slot-free {
+  background-color: rgba($success, 0.08);
+}
+
+.search-slot-button {
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.search-slot-popover {
+  max-width: 26rem;
+
+  .popover-body {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+}
+
+.search-slot-item {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid $gray-200;
+
+  &:first-child {
+    padding-top: 0;
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.search-slot-item-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .lesson-detail-card {
