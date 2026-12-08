@@ -13,6 +13,10 @@
  * - refactor: 提取 AppLayout 组件与 colorize 函数，事件处理函数使用 useCallback 优化，色彩映射使用 useMemo 缓存
  * - fix: 组织名链接后添加空格以改善排版
  *
+ * Modified by cyj-hashtag on 2026-12-08
+ * Changes:
+ * - feat: 搜索页新增「课表」视图，在当前课表中实时标出符合搜索条件的课程所在时段
+ *
  * Copyright 2025 ECNU-minus
  * ----------------------------------------------------------------
  */
@@ -39,11 +43,11 @@ import {
   useLocation,
 } from 'react-router-dom'
 
+import BrowseView from './BrowseView'
 import ClassTable from './ClassTable'
 import ClassTableForm from './ClassTableForm'
 import CoursePage from './CoursePage'
 import FilterForm from './FilterForm'
-import LessonList from './LessonList'
 import LoginModal from './LoginModal'
 import Navbar from './Navbar'
 import PlanForm from './PlanForm'
@@ -86,9 +90,24 @@ function AppLayout({
   handleLogin,
   starColorMapping,
   sjtuColorMapping,
+  browseView,
+  setBrowseView,
 }) {
   const { pathname } = useLocation()
   const hideSidebar = pathname === '/search' || pathname === '/course'
+
+  const browsePage = (
+    <BrowseView
+      view={browseView}
+      setView={setBrowseView}
+      filterData={filterFormState}
+      starLesson={starLesson}
+      setStarLesson={setStarLesson}
+      selectedLesson={selectedLesson}
+      setSelectedLesson={setSelectedLesson}
+      colorMapping={starColorMapping}
+    />
+  )
 
   return (
     <>
@@ -223,20 +242,8 @@ function AppLayout({
                 colorMapping={starColorMapping}
               />
             </Route>
-            <Route path='/:semester/browse'>
-              <LessonList
-                filterData={filterFormState}
-                state={starLesson}
-                setState={setStarLesson}
-              />
-            </Route>
-            <Route>
-              <LessonList
-                filterData={filterFormState}
-                state={starLesson}
-                setState={setStarLesson}
-              />
-            </Route>
+            <Route path='/:semester/browse'>{browsePage}</Route>
+            <Route>{browsePage}</Route>
           </Switch>
         </div>
       </div>
@@ -278,6 +285,7 @@ function App() {
   const [sjtuLessonLoading, setSjtuLessonLoading] = useState(false)
 
   const [loginDialog, setLoginDialog] = useState(false)
+  const [browseView, setBrowseView] = useState('list')
 
   const selectedLesson = useMemo(
     () =>
@@ -357,6 +365,8 @@ function App() {
           handleLogin={handleLogin}
           starColorMapping={starColorMapping}
           sjtuColorMapping={sjtuColorMapping}
+          browseView={browseView}
+          setBrowseView={setBrowseView}
         />
       </div>
     </Router>

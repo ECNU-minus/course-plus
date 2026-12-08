@@ -1,3 +1,16 @@
+/*
+ * Copyright 2025 SJTU-Geek
+ * Copyright 2020-2025 SJTU-Plus
+ *
+ * ----------------------------------------------------------------
+ * Modified by cyj-hashtag on 2026-12-08
+ * Changes:
+ * - feat: 支持在课表的时段格子中叠加额外内容（用于搜索结果与课表联动）
+ *
+ * Copyright 2025 ECNU-minus
+ * ----------------------------------------------------------------
+ */
+
 import range from 'lodash/range'
 import React from 'react'
 import { useParams } from 'react-router-dom'
@@ -5,7 +18,10 @@ import { useParams } from 'react-router-dom'
 import ClassBlock from './ClassBlock'
 import { dayName, useLessonData } from './Utils'
 
-export default ({ selectedLesson, colorMapping }) => {
+// slotOverlay (optional) adds content on top of the time slots:
+//   maxDay: the last weekday that has overlay content (> 5 shows the weekend)
+//   getSlot(day, block): { className, content } for that slot, or null
+export default ({ selectedLesson, colorMapping, slotOverlay }) => {
   const { semester } = useParams()
   const { data: lessons } = useLessonData(semester)
   if (lessons) {
@@ -18,6 +34,9 @@ export default ({ selectedLesson, colorMapping }) => {
         colMax = 7
       }
     })
+    if (slotOverlay && slotOverlay.maxDay > 5) {
+      colMax = 7
+    }
     const allCol = range(1, colMax + 1)
     return (
       <div className='classtable-wrapper'>
@@ -40,16 +59,28 @@ export default ({ selectedLesson, colorMapping }) => {
                 <th scope='row' className='classtable-first-col p-1'>
                   {lessonRow}
                 </th>
-                {allCol.map((lessonCol) => (
-                  <td scope='col' key={lessonCol} className='p-1'>
-                    <ClassBlock
-                      day={lessonCol}
-                      block={lessonRow}
-                      selectedLesson={selectedLessonObjects}
-                      colorMapping={colorMapping}
-                    ></ClassBlock>
-                  </td>
-                ))}
+                {allCol.map((lessonCol) => {
+                  const slot = slotOverlay
+                    ? slotOverlay.getSlot(lessonCol, lessonRow)
+                    : null
+                  return (
+                    <td
+                      scope='col'
+                      key={lessonCol}
+                      className={
+                        slot && slot.className ? `p-1 ${slot.className}` : 'p-1'
+                      }
+                    >
+                      {slot ? slot.content : null}
+                      <ClassBlock
+                        day={lessonCol}
+                        block={lessonRow}
+                        selectedLesson={selectedLessonObjects}
+                        colorMapping={colorMapping}
+                      ></ClassBlock>
+                    </td>
+                  )
+                })}
               </tr>
             ))}
           </tbody>
