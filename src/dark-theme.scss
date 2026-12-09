@@ -1,0 +1,339 @@
+/*
+ * Copyright 2025 ECNU-minus
+ *
+ * ----------------------------------------------------------------
+ * Added by cyj-hashtag on 2026-12-09
+ * Changes:
+ * - feat: 夜间模式样式
+ * ----------------------------------------------------------------
+ */
+
+// Bootstrap 4 has no dark mode, so the components used on the site are
+// overridden here while <html data-theme="dark"> is set (see src/theme.js and
+// the inline script in index.html). Imported at the end of App.scss, after
+// Bootstrap and the site styles.
+
+$dark-body-bg: #15171a;
+$dark-surface: #1e2125;
+$dark-surface-raised: #262a30;
+$dark-hover: #30353c;
+$dark-border: #3a3f47;
+$dark-text: #dee2e6;
+$dark-text-muted: #9ba3ab;
+$dark-placeholder: #737b84;
+$dark-link: #66b3ff;
+$dark-link-hover: #99ccff;
+$dark-primary-text: #4da3ff;
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  body {
+    background-color: $dark-body-bg;
+    color: $dark-text;
+  }
+
+  a:not(.btn):not(.dropdown-item):not(.nav-link) {
+    color: $dark-link;
+
+    &:hover {
+      color: $dark-link-hover;
+    }
+  }
+
+  hr {
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .text-muted {
+    color: $dark-text-muted !important;
+  }
+
+  .border,
+  .border-top,
+  .border-right,
+  .border-bottom,
+  .border-left {
+    border-color: $dark-border !important;
+  }
+
+  .bg-white,
+  .bg-light {
+    background-color: $dark-surface !important;
+  }
+
+  // Navbar
+  .navbar-light {
+    .navbar-brand {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .navbar-text {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .navbar-toggler {
+      color: rgba(255, 255, 255, 0.6);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .navbar-toggler-icon {
+      background-image: $navbar-dark-toggler-icon-bg;
+    }
+  }
+
+  .course-navbar .mobile-hint {
+    color: $warning;
+    background-color: rgba($warning, 0.12);
+  }
+
+  .theme-toggle-button {
+    color: $dark-text-muted;
+
+    &:hover,
+    &:focus {
+      color: #fff;
+    }
+  }
+
+  // Sidebar (drawer on small screens)
+  @include media-breakpoint-down(sm) {
+    .sidebar {
+      background-color: $dark-body-bg;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+    }
+  }
+
+  // Tables
+  .table {
+    color: $dark-text;
+
+    th,
+    td {
+      border-top-color: $dark-border;
+    }
+
+    thead th {
+      border-bottom-color: $dark-border;
+    }
+  }
+
+  .classtable-row {
+    border-bottom-color: $dark-border;
+  }
+
+  .week-dot-conflict {
+    border-color: #fff !important;
+  }
+
+  .week-dot-empty {
+    border-color: #5a6169 !important;
+  }
+
+  // Cards and lists
+  .card {
+    background-color: $dark-surface;
+    border-color: $dark-border;
+  }
+
+  .list-group-item {
+    color: inherit;
+    background-color: transparent;
+    border-color: $dark-border;
+  }
+
+  .search-results .search-result-item {
+    border-left-color: transparent;
+
+    &:hover {
+      border-left-color: #0080ff;
+      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  .course-lesson-card {
+    border-left-color: $dark-border;
+
+    &:hover {
+      border-left-color: #0080ff;
+    }
+  }
+
+  .course-year-group .course-year-title {
+    border-bottom-color: $dark-border;
+  }
+
+  .semester-badge {
+    border-color: $dark-border;
+  }
+
+  // Forms
+  .form-control,
+  .custom-select {
+    color: $dark-text;
+    background-color: $dark-surface;
+    border-color: $dark-border;
+
+    &:focus {
+      color: $dark-text;
+      background-color: $dark-surface;
+      border-color: $dark-primary-text;
+    }
+
+    &::placeholder {
+      color: $dark-placeholder;
+    }
+
+    &:disabled,
+    &[readonly] {
+      background-color: $dark-surface-raised;
+    }
+  }
+
+  .input-group-text {
+    color: $dark-text;
+    background-color: $dark-surface-raised;
+    border-color: $dark-border;
+  }
+
+  .custom-control-label::before {
+    background-color: $dark-surface;
+    border-color: #6c757d;
+  }
+
+  .custom-control-input:disabled ~ .custom-control-label::before {
+    background-color: $dark-surface-raised;
+  }
+
+  // Buttons
+  .btn-link {
+    color: $dark-link;
+
+    &:hover {
+      color: $dark-link-hover;
+    }
+  }
+
+  .btn-outline-primary {
+    color: $dark-primary-text;
+    border-color: $dark-primary-text;
+
+    &:hover {
+      color: #fff;
+      background-color: $primary;
+      border-color: $primary;
+    }
+  }
+
+  .btn-outline-secondary {
+    color: #adb5bd;
+    border-color: #6c757d;
+
+    &:hover {
+      color: #fff;
+      background-color: #6c757d;
+      border-color: #6c757d;
+    }
+  }
+
+  .close {
+    color: #fff;
+    text-shadow: none;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  // Badges and alerts
+  .badge-light {
+    color: $dark-text;
+    background-color: $dark-surface-raised;
+  }
+
+  .alert-danger {
+    color: #f1aeb5;
+    background-color: rgba($danger, 0.15);
+    border-color: rgba($danger, 0.4);
+  }
+
+  // Dropdowns
+  .dropdown-menu {
+    color: $dark-text;
+    background-color: $dark-surface-raised;
+    border-color: $dark-border;
+  }
+
+  .dropdown-item {
+    color: $dark-text;
+
+    &:hover,
+    &:focus {
+      color: #fff;
+      background-color: $dark-hover;
+    }
+
+    &.active,
+    &:active {
+      color: #fff;
+      background-color: $primary;
+    }
+  }
+
+  // Modals
+  .modal-content {
+    color: $dark-text;
+    background-color: $dark-surface;
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .modal-header,
+  .modal-footer {
+    border-color: $dark-border;
+  }
+
+  // Popovers
+  .popover {
+    background-color: $dark-surface-raised;
+    border-color: $dark-border;
+  }
+
+  .popover-header {
+    color: $dark-text;
+    background-color: $dark-hover;
+    border-bottom-color: $dark-border;
+  }
+
+  .popover-body {
+    color: $dark-text;
+  }
+
+  @each $side in top, right, bottom, left {
+    .bs-popover-#{$side},
+    .bs-popover-auto[x-placement^='#{$side}'] {
+      > .arrow::before {
+        border-#{$side}-color: $dark-border;
+      }
+
+      > .arrow::after {
+        border-#{$side}-color: $dark-surface-raised;
+      }
+    }
+  }
+
+  .bs-popover-bottom,
+  .bs-popover-auto[x-placement^='bottom'] {
+    .popover-header::before {
+      border-bottom-color: $dark-hover;
+    }
+  }
+
+  // Search results on the class table
+  .search-slot-free {
+    background-color: rgba($success, 0.15);
+  }
+
+  .search-slot-item {
+    border-bottom-color: $dark-border;
+  }
+}

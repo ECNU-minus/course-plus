@@ -10,6 +10,10 @@ Changes:
 Modified by 霧雨バニラ from BetterECNU on 2026-05-23
 Changes:
 - feat: 引入 GitHub buttons 脚本以支持 Star 按钮功能
+
+Modified by cyj-hashtag on 2026-12-09
+Changes:
+- feat: 夜间模式，在页面渲染前应用主题以避免闪烁
 Copyright 2025 ECNU-minus
 
 ----------------------------------------------------------------
@@ -19,6 +23,25 @@ Copyright 2025 ECNU-minus
 <html lang="en" class="h-100">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the theme before the first paint to avoid a flash of the light
+      // theme. Keep in sync with src/theme.js.
+      (function () {
+        try {
+          var theme = localStorage.getItem('theme')
+          if (theme !== 'light' && theme !== 'dark') {
+            theme =
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light'
+          }
+          document.documentElement.setAttribute('data-theme', theme)
+          document.documentElement.style.colorScheme = theme
+        } catch (e) {}
+      })()
+    </script>
     <link rel="icon" href="public/favicon.ico" />
     <meta name="viewport" content="width=1920,initial-scale=1.0">
     <meta name="theme-color" content="#000000" />
