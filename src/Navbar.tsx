@@ -11,6 +11,10 @@
  * Changes:
  * - feat: 添加全局搜索导航链接，独立页面通过 SWR 获取默认学期，支持 hideToggle 属性隐藏侧栏切换按钮
  *
+ * Modified by cyj-hashtag on 2026-12-09
+ * Changes:
+ * - feat: 添加夜间模式切换按钮，移动端提示改用样式类以适配深色主题
+ *
  * Copyright 2025 ECNU-minus
  * ----------------------------------------------------------------
  */
@@ -20,6 +24,7 @@ import { Link, matchPath, useLocation, useParams } from 'react-router-dom'
 import useSWR from 'swr'
 
 import fetcher from './SWRFetcher'
+import ThemeToggle from './ThemeToggle'
 
 function CoursePlusSvg() {
   return (
@@ -49,9 +54,15 @@ function CoursePlusSvg() {
 export default ({
   onToggleClick,
   hideToggle,
+  themeState,
 }: {
   onToggleClick: () => void
   hideToggle: boolean
+  themeState: {
+    preference: string
+    setPreference: (value: string) => void
+    theme: string
+  }
 }) => {
   const { pathname } = useLocation()
   const params = useParams<{ semester?: string }>()
@@ -118,15 +129,7 @@ export default ({
           <span className='navbar-toggler-icon'></span>
         </button>
       )}
-      <span
-        className='mx-2 navbar-text d-md-none'
-        style={{
-          color: '#ffc107',
-          backgroundColor: '#f2f2f2',
-          padding: '0.1rem 0.35rem',
-          borderRadius: '0.25rem',
-        }}
-      >
+      <span className='mx-2 navbar-text d-md-none mobile-hint'>
         为保证最佳体验，建议使用PC端访问
       </span>
       <span className='mb-0 navbar-brand'>
@@ -137,6 +140,7 @@ export default ({
           {semester ? linksComponent : null}
           {globalSearchLink}
         </ul>
+        <ThemeToggle {...themeState} />
       </div>
     </nav>
   )

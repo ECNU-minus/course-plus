@@ -15,6 +15,10 @@
  * Changes:
  * - feat: 搜索结果与课表联动（课表视图）的样式
  *
+ * Modified by cyj-hashtag on 2026-12-09
+ * Changes:
+ * - feat: 夜间模式（主题切换按钮、移动端提示样式，引入 dark-theme.scss）
+ *
  * Copyright 2025 ECNU-minus
  * ----------------------------------------------------------------
  */
@@ -44,6 +48,35 @@
         border-bottom: none;
       }
     }
+  }
+
+  .mobile-hint {
+    color: #ffc107;
+    background-color: #f2f2f2;
+    padding: 0.1rem 0.35rem;
+    border-radius: 0.25rem;
+  }
+}
+
+.theme-toggle {
+  margin-left: 0.25rem;
+}
+
+.theme-toggle-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: $gray-600;
+
+  &:hover,
+  &:focus {
+    color: #0080ff;
+  }
+
+  &::after {
+    display: none;
   }
 }
 
@@ -381,3 +414,5 @@
     border-left-color: #0080ff;
   }
 }
+
+@import "./dark-theme";

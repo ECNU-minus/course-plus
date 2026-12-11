@@ -17,6 +17,10 @@
  * Changes:
  * - feat: 搜索页新增「课表」视图，在当前课表中实时标出符合搜索条件的课程所在时段
  *
+ * Modified by cyj-hashtag on 2026-12-09
+ * Changes:
+ * - feat: 夜间模式，跟随系统自动切换，也可在导航栏手动切换
+ *
  * Copyright 2025 ECNU-minus
  * ----------------------------------------------------------------
  */
@@ -55,6 +59,7 @@ import SearchPage from './SearchPage'
 import SemesterNav from './SemesterNav'
 import ShowClassTable from './ShowClassTable'
 import SyncButton from './SyncButton'
+import { useTheme } from './theme'
 import { useLocalStorageSet } from './Utils'
 
 function colorize(starLesson) {
@@ -92,6 +97,7 @@ function AppLayout({
   sjtuColorMapping,
   browseView,
   setBrowseView,
+  themeState,
 }) {
   const { pathname } = useLocation()
   const hideSidebar = pathname === '/search' || pathname === '/course'
@@ -114,6 +120,7 @@ function AppLayout({
       <Navbar
         onToggleClick={() => setMenuOpen(!isMenuOpen)}
         hideToggle={hideSidebar}
+        themeState={themeState}
       />
       <LoginModal show={loginDialog} nextStep={handleLogin} />
 
@@ -208,6 +215,7 @@ function AppLayout({
                     href='https://github.com/ECNU-minus/course-plus'
                     data-show-count
                     data-size='large'
+                    data-color-scheme={`no-preference: ${themeState.theme}; light: ${themeState.theme}; dark: ${themeState.theme};`}
                   >
                     Star
                   </GitHubButton>
@@ -286,6 +294,7 @@ function App() {
 
   const [loginDialog, setLoginDialog] = useState(false)
   const [browseView, setBrowseView] = useState('list')
+  const themeState = useTheme()
 
   const selectedLesson = useMemo(
     () =>
@@ -367,6 +376,7 @@ function App() {
           sjtuColorMapping={sjtuColorMapping}
           browseView={browseView}
           setBrowseView={setBrowseView}
+          themeState={themeState}
         />
       </div>
     </Router>
